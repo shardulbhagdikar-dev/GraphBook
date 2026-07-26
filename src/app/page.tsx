@@ -11,7 +11,7 @@ export default function HomePage() {
     <main className="min-h-screen bg-slate-950 px-6 py-8 text-slate-50">
       <nav className="mx-auto flex max-w-6xl items-center justify-between">
         <Link href="/" className="text-xl font-semibold tracking-tight">
-          Notebook<span className="text-violet-400">LM</span>
+          Graph<span className="text-violet-400">Book</span>
         </Link>
 
         <div className="flex items-center gap-3">
@@ -32,7 +32,7 @@ export default function HomePage() {
           <Show when="signed-in">
             <Link
               href="/notebooks"
-              className="rounded-md bg-violet-500 px-4 py-2 text-sm font-medium text-white hover:bg-violet-400">
+              className="rounded-md bg-violet-500 px-4 py-2 text-sm font-medium text-white hover:bg-violet-400" >
               Open notebooks
             </Link>
             <UserButton />
