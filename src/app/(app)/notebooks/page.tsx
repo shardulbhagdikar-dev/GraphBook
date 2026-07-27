@@ -1,4 +1,5 @@
 import { UserButton } from "@clerk/nextjs";
+import { currentUser } from "@clerk/nextjs/server";
 import {auth} from "@clerk/nextjs/server";
 import {desc, eq} from "drizzle-orm";
 import Link from "next/link";
@@ -8,10 +9,13 @@ import { db } from "@/db";
 import { notebooks } from "@/db/schema";
 import { CreateNotebookForm } from "@/components/create-notebook-form";
 
+
+
 export default async function NotebooksPage() {
   const { userId } = await auth();
+  const user = await currentUser();
 
-  if (!userId) {
+  if (!userId || !user) {
     redirect("/");
   }
 
@@ -32,7 +36,7 @@ export default async function NotebooksPage() {
           <div>
             <p className="text-sm font-medium text-violet-300">Workspace</p>
             <h1 className="mt-1 text-3xl font-semibold tracking-tight">
-              My notebooks
+              {user.firstName}'s notebooks
             </h1>
           </div>
 

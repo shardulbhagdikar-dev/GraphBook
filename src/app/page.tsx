@@ -3,6 +3,7 @@ import {
   SignInButton,
   SignUpButton,
   UserButton,
+  
 } from "@clerk/nextjs";
 import Link from "next/link";
 
@@ -21,12 +22,6 @@ export default function HomePage() {
                 Sign in
               </button>
             </SignInButton>
-
-            <SignUpButton>
-              <button className="rounded-md bg-violet-500 px-4 py-2 text-sm font-medium text-white hover:bg-violet-400">
-                Get started
-              </button>
-            </SignUpButton>
           </Show>
 
           <Show when="signed-in">
@@ -58,15 +53,6 @@ export default function HomePage() {
               Create your first notebook
             </button>
           </SignUpButton>
-        </Show>
-
-        <Show when="signed-in">
-          <Link
-            href="/notebooks"
-            className="mt-10 rounded-md bg-violet-500 px-5 py-3 font-medium text-white hover:bg-violet-400"
-          >
-            Go to my notebooks
-          </Link>
         </Show>
       </section>
     </main>
