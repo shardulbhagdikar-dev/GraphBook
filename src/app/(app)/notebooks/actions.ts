@@ -1,7 +1,7 @@
 "use server";
 
 import { auth } from "@clerk/nextjs/server";
-import { count, eq } from "drizzle-orm";
+import { and,count, eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -63,4 +63,29 @@ export async function createNotebook(
 
     revalidatePath("/notebooks");
     redirect(`/notebooks/${notebook.id}`);
+}
+
+export async function deleteNotebook(notebookId: string) {
+  const { userId } = await auth();
+
+  if (!userId) {
+    redirect("/");
+  }
+
+  const [deletedNotebook] = await db
+    .delete(notebooks)
+    .where(
+      and(
+        eq(notebooks.id, notebookId),
+        eq(notebooks.clerkUserId, userId),
+      ),
+    )
+    .returning({ id: notebooks.id });
+
+  if (!deletedNotebook) {
+    throw new Error("Notebook not found or you do not have permission to delete it.");
+  }
+
+  revalidatePath("/notebooks");
+  redirect("/notebooks");
 }
